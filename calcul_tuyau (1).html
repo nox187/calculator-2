@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Calcul Tuyau</title>
+<style>
+body { font-family: Arial; margin: 30px; }
+input { margin: 5px; width: 100px; }
+label { display: inline-block; width: 180px; }
+.result { margin-top: 20px; font-weight: bold; }
+</style>
+</head>
+<body>
+
+<h2>Calcul de déplacement tuyau</h2>
+
+<label>L (cm)</label><input id="L" value="50"><br>
+<label>Angle θ (deg)</label><input id="theta" value="5"><br>
+<label>Rayon R (cm)</label><input id="R" value="50"><br>
+<label>Angle cible (deg)</label><input id="target" value="90"><br>
+
+<button onclick="calc()">Calculer</button>
+
+<div class="result" id="out"></div>
+
+<script>
+function rad(d){ return d*Math.PI/180; }
+
+function calc(){
+    let L = parseFloat(document.getElementById("L").value);
+    let th = parseFloat(document.getElementById("theta").value);
+    let R = parseFloat(document.getElementById("R").value);
+    let tgt = parseFloat(document.getElementById("target").value);
+
+    let d = tgt - th;
+
+    let x1 = L * Math.cos(rad(th));
+    let y1 = L * Math.sin(rad(th));
+
+    let x2 = 2*R*Math.sin(rad(d/2))*Math.cos(rad(th + d/2));
+    let y2 = 2*R*Math.sin(rad(d/2))*Math.sin(rad(th + d/2));
+
+    let x = x1 + x2;
+    let y = y1 + y2;
+
+    document.getElementById("out").innerHTML =
+        "X = " + x.toFixed(2) + " cm<br>Y = " + y.toFixed(2) + " cm";
+}
+</script>
+
+</body>
+</html>
